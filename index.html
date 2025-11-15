@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cerita Cinta Fauzi & Marsya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --pink-strong: #ec407a;
+      --pink-deep: #c2185b;
+      --pink-soft: #f8bbd0;
+      --bg-light: #ffe6f7;
+      --text-main: #5b2245;
+      --text-sub: #8c4c6e;
+      --max-width: 1080px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #ffe4f2 0%, #fff 40%, #ffe6f7 100%);
+      color: #333;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-shell {
+      position: relative;
+      padding: 8px 10px 6px;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.7), rgba(236,64,122,0.85));
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 25px rgba(233,30,99,0.35);
+      border-bottom: 1px solid rgba(255,255,255,0.6);
+      transition: padding 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+      overflow: hidden;
+    }
+
+    .nav-shell::before {
+      content: "";
+      position: absolute;
+      inset: -60px;
+      background: conic-gradient(from 120deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05), rgba(255,255,255,0.25));
+      opacity: 0.7;
+      mix-blend-mode: screen;
+      animation: glowRotate 12s linear infinite;
+      pointer-events: none;
+    }
+
+    .nav-shell-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-scrolled {
+      padding-top: 4px;
+      padding-bottom: 4px;
+      box-shadow: 0 14px 35px rgba(194,24,91,0.45);
+      background: radial-gradient(circle at top, rgba(194,24,91,0.96), rgba(236,64,122,0.96));
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-logo-heart {
+      font-size: 1.5rem;
+      animation: heartbeat 1.4s infinite;
+    }
+
+    .nav-text-main {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .nav-text-sub {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.9);
+      white-space: nowrap;
+    }
+
+    .nav-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #fff;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 80%;
+    }
+
+    .nav-pill {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .nav-pill span.heart-mini {
+      font-size: 0.9rem;
+    }
+
+    /* Scroll progress */
+    .nav-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, #fff, #ffe4f2, #ffeb3b);
+      box-shadow: 0 0 8px rgba(255,255,255,0.8);
+      border-radius: 999px;
+      z-index: 3;
+      transition: width 0.1s linear;
+    }
+
+    /* Mobile menu button */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 20px;
+      height: 2px;
+      border-radius: 999px;
+      background: #fff;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    .nav-menu-mobile {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #ec407a, #c2185b);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 90px;
+      gap: 4px;
+      z-index: 90;
+    }
+
+    .nav-menu-mobile.show {
+      display: flex;
+    }
+
+    .nav-menu-mobile a {
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      padding: 10px 0;
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    /* =============== HERO =============== */
+    main {
+      padding-bottom: 40px;
+    }
+
+    .hero {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .names {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .names span {
+      color: var(--pink-deep);
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 4px 9px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-strong), #d81b60);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(216,27,96,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 24px rgba(216,27,96,0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--pink-soft);
+      color: var(--pink-deep);
+    }
+
+    .btn-outline:hover {
+      background: #ffe4f2;
+      box-shadow: 0 7px 18px rgba(0,0,0,0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: #a05576;
+      max-width: 420px;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .photo-card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 24px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.13);
+      padding: 14px;
+    }
+
+    .photo-inner {
+      border-radius: 19px;
+      border: 3px dashed #ffb6c1;
+      padding: 10px;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      width: 100%;
+      padding-top: 70%;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .photo-placeholder img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .photo-card:hover .photo-placeholder img {
+      transform: scale(1.06);
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: 0.85;
+      animation: float 3.2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .h1 { top: 10%; left: 6%; }
+    .h2 { top: 14%; right: 8%; animation-delay: 0.4s;}
+    .h3 { bottom: 8%; left: 18%; animation-delay: 0.8s;}
+    .h4 { bottom: 12%; right: 12%; animation-delay: 1.2s;}
+
+    .photo-caption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    /* =============== GENERIC SECTIONS =============== */
+    section {
+      margin-top: 36px;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+
+    /* =============== TIMELINE =============== */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(var(--pink-soft), var(--pink-strong));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 2px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink-strong);
+      box-shadow: 0 0 0 5px rgba(236,64,122,0.2);
+    }
+
+    .timeline-date {
+      font-size: 0.75rem;
+      color: var(--pink-deep);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .timeline-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .timeline-text {
+      font-size: 0.84rem;
+      color: #5f354b;
+    }
+
+    /* =============== FAVORITES =============== */
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .fav-card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 18px;
+      padding: 14px 15px;
+      box-shadow: 0 7px 16px rgba(0,0,0,0.08);
+      font-size: 0.84rem;
+    }
+
+    .fav-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fav-card ul {
+      padding-left: 18px;
+    }
+
+    .fav-card li {
+      margin-bottom: 3px;
+    }
+
+    /* =============== GALLERY =============== */
+    #gallery {
+      scroll-margin-top: 90px;
+    }
+
+    .gallery-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 0.7rem;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.86);
+      justify-content: center;
+      align-items: center;
+      z-index: 120;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 92%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.35);
+    }
+
+    /* =============== MESSAGE =============== */
+    #message {
+      scroll-margin-top: 90px;
+    }
+
+    .message-card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 20px;
+      padding: 18px 16px;
+      max-width: 720px;
+      margin: 8px auto 0;
+      box-shadow: 0 9px 20px rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-to {
+      font-size: 0.85rem;
+      color: var(--pink-deep);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .message-body {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-main);
+      min-height: 70px;
+    }
+
+    .message-from {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      text-align: right;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .message-card::after {
+      content: "❤";
+      position: absolute;
+      right: -16px;
+      bottom: -18px;
+      font-size: 5rem;
+      color: rgba(248,187,208,0.42);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 22px 10px 26px;
+      color: var(--text-sub);
+    }
+
+    footer span {
+      color: var(--pink-strong);
+    }
+
+    /* =============== ANIMATIONS =============== */
+    @keyframes heartbeat {
+      0%, 20%, 40%, 60%, 80%, 100% { transform: scale(1); }
+      30%, 50%, 70% { transform: scale(1.25); }
+    }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-8px); }
+    }
+
+    @keyframes glowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 💖 Hujan Love */
+    .heart-rain {
+      position: fixed;
+      top: -10%;
+      color: #ff4d88;
+      animation-name: heartFall;
+      animation-timing-function: linear;
+      animation-iteration-count: 1;
+      pointer-events: none;
+      z-index: 5; /* di bawah navbar/audio, di atas background */
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    @keyframes heartFall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(20px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* =============== RESPONSIVE =============== */
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-pill {
+        display: none;
+      }
+      .nav-toggle {
+        display: flex;
+      }
+      .nav-shell {
+        border-radius: 0;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .hero-right {
+        order: -1;
+      }
+      .hero-title {
+        font-size: 1.9rem;
+      }
+      .names {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-title {
+        font-size: 1.7rem;
+      }
+      .hero-tagline {
+        font-size: 0.85rem;
+      }
+      .hero {
+        margin-top: 18px;
+      }
+      .photo-card {
+        padding: 12px;
+      }
+      .photo-inner {
+        padding: 8px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musik HIVI - Dari Mata Turun ke Hati (autoplay & loop)
+       Simpan file MP3 di folder yang sama dan ganti nama file di src jika berbeda -->
+  <audio id="bg-music" autoplay loop controls
+         style="position:fixed;bottom:12px;right:12px;z-index:200;opacity:0.75;">
+    <source src="Hivi.mpeg" type="audio/mpeg">
+    Browser kamu tidak mendukung pemutar audio.
+  </audio>
+
+<header>
+  <div class="nav-shell" id="navShell">
+    <div class="nav-shell-inner container">
+      <div class="nav">
+        <div class="nav-left">
+          <div class="nav-logo-heart">❤️</div>
+          <div class="nav-text-wrap">
+            <span class="nav-text-main">Cerita Cinta Fauzi &amp; Marsya</span>
+            <span class="nav-text-sub">Sejak kita sepakat untuk saling menjaga</span>
+          </div>
+        </div>
+        <div class="nav-right">
+          <nav class="nav-links">
+            <a href="#timeline">Perjalanan</a>
+            <a href="#favorites">Tentang Kita</a>
+            <a href="#gallery">Galeri</a>
+            <a href="#message">Pesan</a>
+          </nav>
+          <div class="nav-pill">
+            <span class="heart-mini">💞</span>
+            <span>Fauzi &amp; Marsya</span>
+          </div>
+          <div class="nav-toggle" id="navToggle">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-progress" id="navProgress"></div>
+  </div>
+
+  <div class="nav-menu-mobile" id="navMenuMobile">
+    <a href="#timeline">Perjalanan</a>
+    <a href="#favorites">Tentang Kita</a>
+    <a href="#gallery">Galeri</a>
+    <a href="#message">Pesan</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="names"><span>Fauzi</span> &amp; <span>Marsya</span></div>
+        <h1 class="hero-title">Halaman Kecil Tentang Kita 💌</h1>
+        <p class="hero-tagline">
+          Di sini kita simpan sedikit cerita, doa, dan kenangan manis yang cuma milik Fauzi dan Marsya.
+        </p>
+
+        <div class="date-pill">
+          <span>📅</span>
+          <span>Kenalan: 11 Oktober 2025 (OMI) · Jadian: Belum pasti</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#timeline" class="btn btn-primary">Lihat Perjalanan Kita ✨</a>
+          <a href="#message" class="btn btn-outline">Baca Pesan Cinta 💌</a>
+        </div>
+
+        <p class="hero-note">
+          *Kalau kamu lagi baca ini, berarti kamu adalah alasan kenapa hati aku selalu punya rumah: Marsya.*
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="photo-card">
+          <div class="photo-inner">
+            <div class="photo-placeholder">
+              <img src="https://i.pinimg.com/736x/d4/22/a6/d422a6a7eb759a9fe25e8249f0e43655.jpg" alt="Fauzi dan Marsya">
+              <span class="floating-heart h1">💗</span>
+              <span class="floating-heart h2">💞</span>
+              <span class="floating-heart h3">💖</span>
+              <span class="floating-heart h4">💕</span>
+            </div>
+            <div class="photo-caption">
+              Senyum kamu itu, Marsya, selalu kelihatan paling indah di mata Fauzi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline">
+      <h2>Perjalanan Cinta Kita</h2>
+      <p class="section-sub">
+        Beberapa momen yang bikin Fauzi dan Marsya sampai di titik ini. Nggak selalu mulus, tapi selalu layak dijaga.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">11 Oktober 2025</div>
+          <div class="timeline-title">Kenalan Lewat OMI</div>
+          <div class="timeline-text">
+            Fauzi dan Marsya pertama kali saling sapa lewat aplikasi OMI.
+            Dari obrolan kecil yang awalnya biasa saja, ternyata jadi hangat, nyambung,
+            dan bikin kalian lanjut ngobrol setiap hari.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Belum Pasti</div>
+          <div class="timeline-title">Belum Resmi, Tapi Rasa Sudah Arah ke Situ</div>
+          <div class="timeline-text">
+            Meskipun belum ada tanggal jadian, perasaan itu pelan-pelan tumbuh.
+            Masih sama-sama mencari ritme, tapi sudah saling nyaman.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Naik Turun Rasa</div>
+          <div class="timeline-title">Belajar Dewasa Bersama</div>
+          <div class="timeline-text">
+            Pernah salah paham, pernah capek, tapi setiap kali mau menyerah, selalu ada alasan untuk tetap bertahan dan bilang,
+            “kita perbaiki, bukan pergi.”
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Sekarang &amp; Nanti</div>
+          <div class="timeline-title">Doa yang Sama</div>
+          <div class="timeline-text">
+            Fauzi dan Marsya mungkin nggak tahu masa depan seperti apa, tapi selama masih saling jujur dan saling menggenggam,
+            kita yakin bisa lewatin semuanya bareng-bareng.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="favorites">
+      <h2>Tentang Fauzi &amp; Marsya</h2>
+      <p class="section-sub">
+        Hal-hal kecil tentang kita yang mungkin sepele, tapi diam-diam paling bikin kangen.
+      </p>
+
+      <div class="favorites-grid">
+        <div class="fav-card">
+          <div class="fav-title">💑 Hal yang Fauzi suka dari Marsya</div>
+          <ul>
+            <li>Cara Marsya menghargai pasangan</li>
+            <li>Senyum Marsya yang selalu tulus dan hangat.</li>
+            <li>Perhatian kecil yang kadang nggak disadari, tapi selalu bikin nyaman.</li>
+          </ul>
+        </div>
+
+        <div class="fav-card">
+          <div class="fav-title">🎵 Lagu Hivi! yang Jadi “Kita”</div>
+          <ul>
+            <li>HIVI! – Siapkah Kau 'Tuk Jatuh Cinta Lagi</li>
+            <li>HIVI! – Pelangi</li>
+            <li>HIVI! – Remaja</li>
+            <li>HIVI! – Mata Ke Hati</li>
+          </ul>
+        </div>
+
+        <div class="fav-card">
+          <div class="fav-title">📍 Tempat Kenangan</div>
+          <ul>
+            <li>Gacoan Jababeka</li>
+            <li>Taman Sehati</li>
+            <li>Mall Revo Cikarang</li>
+          </ul>
+        </div>
+
+        <div class="fav-card">
+          <div class="fav-title">💭 Harapan Fauzi untuk Marsya</div>
+          <ul>
+            <li>Semoga Marsya selalu sehat, tenang, dan bahagia, apapun yang terjadi.</li>
+            <li>Masalah bukan buat menjauhkan, tapi buat bikin kita makin kuat.</li>
+            <li>Semoga suatu hari nanti, kita bisa cerita: “Dulu, kita pernah bikin website cinta kayak gini.”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <h2>Galeri Foto Fauzi &amp; Marsya 📸</h2>
+      <p class="section-sub">
+        Kumpulan momen yang bikin Fauzi makin yakin: “Iya, ini orang yang mau aku jagain lama-lama.”
+      </p>
+
+      <div class="gallery-grid">
+        <!-- Ganti link gambar berikut dengan foto kalian berdua kalau mau -->
+        <div class="gallery-item">
+          <img src="https://i.pinimg.com/736x/d4/22/a6/d422a6a7eb759a9fe25e8249f0e43655.jpg" alt="Foto Fauzi & Marsya">
+          <div class="gallery-badge">Kita 💕</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://i.pinimg.com/736x/c6/10/0c/c6100c5dd157695bdb6b4832edd56565.jpg" alt="Kenangan">
+          <div class="gallery-badge">Kenangan Manis Taman Sehati WBM</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://i.pinimg.com/736x/a9/72/64/a9726450a70999a7c6588f20f9d942fa.jpg" alt="Cerita">
+          <div class="gallery-badge">Selfi abis masuk rumah hantu</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://i.pinimg.com/736x/d2/f6/88/d2f688726c39cb0b30a39a062fd070b6.jpg" alt="Bahagia">
+          <div class="gallery-badge">Bahagia di taman sehati</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://i.pinimg.com/736x/38/38/83/383883bfa0fd798f63ae7c6a05b3adfb.jpg" alt="Santai">
+          <div class="gallery-badge">Waktu Romantisan di Mall Revo</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://i.pinimg.com/736x/7c/7a/e2/7c7ae21ecf53774d290d0c4090273cc8.jpg" alt="Doa">
+          <div class="gallery-badge">Jalan Pertama di Gacoan Jababeka</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+      <img src="" id="lightbox-img" alt="Preview">
+    </div>
+
+    <!-- MESSAGE -->
+    <section id="message">
+      <h2>Pesan Fauzi untuk Marsya 💌</h2>
+      <p class="section-sub">
+        Bagian ini spesial, cuma buat satu orang: Marsya.
+      </p>
+
+      <div class="message-card">
+        <div class="message-to">Untuk: Marsya 💕</div>
+        <div class="message-body" id="typed-message"></div>
+        <div class="message-from">Dari: Fauzi 💌</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Dibuat dengan <span>❤️</span> oleh Fauzi &amp; Marsya, yang lagi belajar menjaga satu sama lain dengan cara yang baik.
+</footer>
+
+<script>
+  // Navbar scroll effect + progress bar
+  const navShell = document.getElementById("navShell");
+  const navProgress = document.getElementById("navProgress");
+
+  window.addEventListener("scroll", () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    navProgress.style.width = progress + "%";
+
+    if (scrollTop > 15) {
+      navShell.classList.add("nav-scrolled");
+    } else {
+      navShell.classList.remove("nav-scrolled");
+    }
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById("navToggle");
+  const navMenuMobile = document.getElementById("navMenuMobile");
+
+  navToggle.addEventListener("click", () => {
+    navToggle.classList.toggle("active");
+    navMenuMobile.classList.toggle("show");
+  });
+
+  navMenuMobile.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navToggle.classList.remove("active");
+      navMenuMobile.classList.remove("show");
+    });
+  });
+
+  // Efek ketik pesan
+  const fullMessage =
+    "Marsya, terima kasih sudah mau jalan bareng aku sampai sejauh ini. " +
+    "Kalau suatu hari nanti kita sama-sama capek, ayo istirahat sebentar, bukan saling ninggalin. " +
+    "Fauzi sayang sama Marsya, hari ini, besok, dan insyaAllah sampai nanti.";
+
+  const typedTarget = document.getElementById("typed-message");
+  let idx = 0;
+
+  function typeEffect() {
+    if (idx <= fullMessage.length) {
+      typedTarget.textContent = fullMessage.slice(0, idx);
+      idx++;
+      setTimeout(typeEffect, 40);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", typeEffect);
+
+  // Lightbox galeri
+  const galleryImgs = document.querySelectorAll(".gallery-item img");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+
+  galleryImgs.forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.style.display = "flex";
+      lightboxImg.src = img.src;
+    });
+  });
+
+  lightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+  });
+
+  // 💖 Efek Hujan Love
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart-rain");
+    heart.textContent = "❤";
+
+    // Posisi & ukuran random
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (10 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    // Hapus elemen setelah animasi selesai
+    setTimeout(() => {
+      heart.remove();
+    }, 6500);
+  }
+
+  // Bikin hati baru setiap beberapa ratus ms
+  setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
